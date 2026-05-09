@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luca Lai | Agente Optima Italia</title>
+  <style>
+    :root{
+      --optima-primary:#1aa7c8; /* colore logo */
+      --optima-primary-dark:#0e7fa0;
+      --optima-secondary:#0f1720;
+      --optima-dark:#0f1720;
+      --optima-gray:#f5f7fb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #17212b; background: var(--optima-gray); line-height: 1.5; }
+    a { text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .hero {
+      background: linear-gradient(120deg, rgba(17,24,39,.96), rgba(0,87,168,.78)),
+      url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: white;
+      padding: 34px 0 76px;
+    }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 76px; }
+    .logo { font-size: 34px; font-weight: 900; letter-spacing: -1px; }
+    .logo span { color: var(--optima-primary); font-size: 18px; margin-left: 8px; letter-spacing: 0; vertical-align: middle; }
+
+    .contact { font-size: 15px; opacity: .95; text-align: right; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 42px; align-items: center; }
+
+    .badge {
+      display: inline-block;
+      background: var(--optima-primary);
+      color: var(--optima-primary);
+      border: 1px solid var(--optima-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.02; letter-spacing: -2px; margin-bottom: 22px; }
+
+    .hero p { font-size: 20px; max-width: 690px; opacity: .96; margin-bottom: 28px; }
+
+    .btn { display: inline-block; padding: 15px 22px; border-radius: 12px; font-weight: 900; transition: .2s; }
+    .btn-primary { background: var(--optima-primary); color: white; }
+    .btn-primary:hover { background: var(--optima-primary-dark); }
+    .btn-secondary { background: white; color: var(--optima-dark); }
+
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    .hero-card {
+      background: white;
+      color: #17212b;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.28);
+      border-top: 5px solid var(--optima-primary);
+    }
+
+    .hero-card h2 { font-size: 28px; margin-bottom: 10px; }
+    .hero-card p { color: #5d6875; font-size: 16px; margin-bottom: 18px; }
+
+    .checklist { list-style: none; display: grid; gap: 12px; margin: 20px 0 24px; }
+    .check { color: var(--optima-primary); font-weight: 900; }
+
+    section { padding: 72px 0; }
+
+    .section-title { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+    .section-title h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 10px; }
+
+    .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(22,34,51,.08);
+      border-top: 4px solid var(--optima-primary);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--optima-primary);
+      color: var(--optima-primary);
+      border-radius: 14px;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .dark { background: linear-gradient(135deg,var(--optima-dark),var(--optima-secondary)); color: white; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .step {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .num { color: var(--optima-primary); font-size: 36px; font-weight: 900; margin-bottom: 10px; }
+
+    .benefit-list li {
+      background: white;
+      padding: 18px;
+      border-radius: 14px;
+      border-left: 5px solid var(--optima-primary);
+    }
+
+    .final {
+      background: linear-gradient(135deg,var(--optima-secondary),var(--optima-primary));
+      color: white;
+      border-radius: 28px;
+      padding: 50px 24px;
+      text-align: center;
+    }
+
+    footer { padding: 28px 20px; text-align: center; color: #667085; font-size: 14px; }
+
+    
+    .card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-subtext {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1aa7c8;
+      opacity: 0;
+      max-height: 0;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover .card-subtext {
+      opacity: 1;
+      max-height: 40px;
+    }
+
+
+    
+    .step {
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .step-extra {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .step:hover .step-extra {
+      opacity: 1;
+      max-height: 500px;
+    }
+
+    .step-extra ul {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+
+    .step-extra li {
+      margin-bottom: 6px;
+    }
+
+
+    
+    .audience-section {
+      background: linear-gradient(135deg, #ffffff, #eef9fc);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 34px;
+    }
+
+    .audience-card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(22,34,51,.10);
+      border: 1px solid rgba(26,167,200,.18);
+      transition: all .3s ease;
+    }
+
+    .audience-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 45px rgba(22,34,51,.14);
+    }
+
+    .audience-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      background: var(--optima-primary);
+      color: white;
+      font-size: 30px;
+    }
+
+    .audience-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #0f1720;
+    }
+
+    .audience-card p {
+      color: #5d6875;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .business-highlight {
+      margin-top: 36px;
+      background: #0f1720;
+      color: white;
+      border-radius: 24px;
+      padding: 34px;
+      text-align: center;
+    }
+
+    .business-highlight strong {
+      color: var(--optima-primary);
+    }
+
+    
+    .audience-extra {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #5d6875;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all .35s ease;
+      text-align: left;
+    }
+
+    .audience-card:hover .audience-extra {
+      opacity: 1;
+      max-height: 500px;
+    }
+
+    .audience-extra strong {
+      color: #0f1720;
+    }
+
+    .audience-card {
+      cursor: pointer;
+    }
+
+
+    @media (max-width: 860px) {
+      .audience-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    
+    .contact-direct-section {
+      background: #ffffff;
+    }
+
+    .contact-direct-box {
+      background: linear-gradient(135deg, #0f1720, #0e7fa0);
+      color: white;
+      border-radius: 28px;
+      padding: 46px 28px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(22,34,51,.16);
+    }
+
+    .contact-direct-box h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .contact-direct-box p {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      font-size: 17px;
+      line-height: 1.7;
+      opacity: .95;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-weight: 900;
+      background: white;
+      color: #0f1720;
+      transition: all .25s ease;
+      min-width: 190px;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+
+    .contact-button.whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .contact-button.phone {
+      background: var(--optima-primary);
+      color: white;
+    }
+
+    .contact-button.email {
+      background: white;
+      color: #0f1720;
+    }
+
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .services { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .services, .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="topbar">
+      <div class="logo">AGENTE OPTIMA<span> ITALIA</span></div>
+      <div class="contact">
+        📞 <a href="tel:+393240010336" style="color:white; font-weight:700;">324 001 0336</a>
+        |
+        ✉️ <a href="mailto:luca.lai@agenteoptimaitalia.com" style="color:white; font-weight:700;">luca.lai@agenteoptimaitalia.com</a>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="badge">Agente Optima Italia</div>
+        <h1>Riduci il caos delle utenze: una sola fattura, un solo referente, zero stress</h1>
+        <p>Smetti di gestire 4 contratti diversi. Con Optima puoi unire luce, gas, internet e mobile in una soluzione personalizzata, più semplice da controllare ogni mese.</p>
+
+        <div class="cta-row">
+          <a href="https://form.jotform.com/261174255313047" target="_blank" class="btn btn-primary">Carica la tua bolletta in 30 secondi</a>
+          <a href="tel:3240010336" class="btn btn-secondary">Chiama ora</a>
+        </div>
+        <div style="margin-top:14px; font-size:14px; opacity:.95;">
+          ✔ Consulenza gratuita &nbsp;&nbsp; ✔ Nessun obbligo &nbsp;&nbsp; ✔ Risposta veloce
+        </div>
+        <div style="margin-top:8px; font-size:13px; opacity:.9;">
+          🔒 I tuoi dati sono protetti e usati solo per la valutazione
+        </div>
+        <div style="margin-top:10px; font-size:14px; opacity:.9;">
+          Valutazione gratuita disponibile per un numero limitato di richieste ogni settimana
+        </div>
+        <div style="margin-top:6px; font-size:14px; opacity:.9;">
+          Già analizzate migliaia di utenze tra famiglie e attività
+        </div>
+        <div style="margin-top:6px; font-size:14px; font-weight:700;">
+          Se non ci sono vantaggi reali, te lo dico subito.
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Consulenza gratuita e senza impegno</h2>
+        <ul class="checklist">
+          <li><span class="check">✓</span> Consulenza gratuita</li>
+          <li><span class="check">✓</span> Nessun obbligo</li>
+          <li><span class="check">✓</span> Risposta veloce</li>
+          <li><span class="check">✓</span> Luce e gas</li>
+          <li><span class="check">✓</span> Internet</li>
+          <li><span class="check">✓</span> Mobile</li>
+          <li><span class="check">✓</span> Fattura unica</li>
+          <li><span class="check">✓</span> Bonus benvenuto</li>
+          <li><span class="check">✓</span> Nessun costo nascosto</li>
+          <li><span class="check">✓</span> Supporto diretto prima e dopo l’attivazione</li>
+        </ul>
+        <p style="margin-top:10px; font-size:14px; color:#667085;">
+          Prima analizziamo la tua situazione, poi ti dico se esistono vantaggi reali per te.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>Cosa faccio per te</h2>
+      <p>Analizzo la tua situazione attuale e ti propongo una soluzione chiara, personalizzata e facile da gestire.
+    </p></div>
+
+    <div class="services">
+      <div class="card">
+        <div class="icon">💡</div>
+        <h3>Luce</h3>
+        <div class="card-subtext">PUN + SPREAD</div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔥</div>
+        <h3>Gas</h3>
+        <div class="card-subtext">PSV + SPREAD</div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Internet</h3>
+        <div class="card-subtext">INTERNET 19,90</div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Mobile</h3>
+        <div class="card-subtext">SIM IN OMAGGIO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="audience-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Soluzioni per privati, aziende e liberi professionisti</h2>
+      <p>Ogni cliente ha esigenze diverse: per questo analizzo la situazione reale e propongo una soluzione costruita sui consumi, non su offerte generiche.</p>
+    </div>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">🏠</div>
+        <h3>Famiglie e privati</h3>
+        <p>Gestione più semplice di luce, gas, internet e mobile, con una proposta chiara e un unico referente.</p>
+
+        <div class="audience-extra">
+          Molte famiglie oggi si ritrovano con bollette difficili da capire, contratti poco chiari e costi che aumentano senza una vera spiegazione.<br><br>
+
+          Il mio obiettivo è aiutarti a capire realmente quanto stai spendendo e se esistono soluzioni più convenienti per la tua situazione.<br><br>
+
+          <strong>Analizzo gratuitamente</strong> luce, gas, internet e mobile per verificare eventuali sprechi, costi elevati o offerte non più adatte ai tuoi consumi reali.<br><br>
+
+          In questo modo puoi avere una gestione più semplice, più chiara e senza stress delle tue utenze quotidiane.
+        </div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-icon">🏢</div>
+        <h3>Aziende e attività</h3>
+        <p>Analisi dei costi per negozi, uffici, capannoni e attività commerciali che vogliono ottimizzare le utenze.</p>
+
+        <div class="audience-extra">
+          Per molte attività le utenze rappresentano una spesa importante che spesso viene sottovalutata o gestita senza un vero controllo.<br><br>
+
+          Attraverso un’analisi personalizzata verifico consumi, costi e contratti attivi per capire se la tua azienda sta pagando più del necessario.<br><br>
+
+          <strong>L’obiettivo è ridurre sprechi e semplificare la gestione</strong> di luce, gas, internet e mobile, mantenendo sempre un referente diretto e una consulenza chiara.<br><br>
+
+          Una gestione più efficiente delle utenze può tradursi in maggiore controllo dei costi e più serenità nella gestione quotidiana dell’attività.
+        </div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-icon">💼</div>
+        <h3>Liberi professionisti</h3>
+        <p>Soluzioni dedicate a partite IVA e studi professionali per ridurre complicazioni e avere più controllo sui costi.</p>
+
+        <div class="audience-extra">
+          Chi lavora come libero professionista ha bisogno di servizi affidabili, costi chiari e una gestione veloce delle utenze professionali.<br><br>
+
+          Analizzo la tua situazione attuale per verificare se esistono soluzioni più adatte ai tuoi consumi reali, evitando spese inutili o offerte poco convenienti.<br><br>
+
+          <strong>Ti seguo personalmente</strong> nella gestione di luce, gas, internet e mobile, aiutandoti ad avere più semplicità e meno perdite di tempo.<br><br>
+
+          Tutto con una consulenza trasparente, senza impegno e con un unico referente dedicato.
+        </div>
+      </div>
+    </div>
+
+    <div class="business-highlight">
+      <h3>Un solo obiettivo: farti gestire meglio le tue utenze</h3>
+      <p style="margin-top:10px;">Che tu sia un privato, un’azienda o un professionista, il mio lavoro è aiutarti a capire <strong>dove stai spendendo troppo</strong> e quale soluzione può essere più conveniente per te.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container benefit-grid">
+    <div class="big-text" style="
+font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+font-weight: 700;
+color: #000000;
+line-height: 1;
+margin-bottom: 18px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+">
+Sono Luca Lai - Il tuo consulente personale
+</div>
+    <ul class="benefit-list">
+      <li><strong>Referente diretto:</strong> parli sempre con una persona, non con un call center diverso ogni volta.</li>
+      <li><strong>Analisi gratuita:</strong> valuto le tue utenze e ti spiego in modo semplice se puoi migliorare la gestione.</li>
+      <li><strong>Soluzione su misura:</strong> famiglia, professionista o attività: la proposta viene costruita sulle tue esigenze reali.</li>
+      <li><strong>Zero stress:</strong> ti seguo passo passo durante l’attivazione e anche dopo.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="container">
+    <div class="section-title">
+      <h2>Come lavoro: semplice, chiaro, senza impegno</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+<div class="num">01</div>
+<h3>Controllo gratuito</h3>
+<p>Mi mandi le informazioni principali o una bolletta recente e capiamo da dove partire.</p>
+
+<div class="step-extra">
+<strong>Controllo Gratuito delle Utenze</strong><br><br>
+
+Inviami le informazioni principali oppure una bolletta recente di luce, gas, internet o mobile.<br><br>
+
+Analizzerò gratuitamente la tua situazione attuale per verificare:
+
+<ul>
+<li>eventuali costi troppo elevati</li>
+<li>spese nascoste o poco chiare</li>
+<li>possibilità di risparmio immediate</li>
+<li>offerte più adatte ai tuoi consumi reali</li>
+</ul>
+
+L’obiettivo è capire insieme da dove partire e trovare la soluzione più conveniente per te o per la tua attività, senza impegno e senza costi iniziali.
+</div>
+</div>
+      <div class="step">
+<div class="num">02</div>
+<h3>Proposta chiara</h3>
+<p>Ti mostro una soluzione personalizzata, senza linguaggio complicato e senza sorprese.</p>
+
+<div class="step-extra">
+Con una semplice analisi delle tue utenze ti presenterò una proposta chiara, trasparente e personalizzata in base ai tuoi consumi reali e alle tue esigenze.<br><br>
+
+Ti spiegherò tutto in modo semplice e comprensibile, senza linguaggio tecnico complicato, costi nascosti o sorprese future.<br><br>
+
+L’obiettivo è aiutarti a capire realmente quanto stai spendendo, dove puoi risparmiare e quale soluzione può essere più conveniente per te o per la tua attività.<br><br>
+
+Avrai così una consulenza chiara, concreta e senza alcun impegno.
+</div>
+</div>
+      <div class="step">
+<div class="num">03</div>
+<h3>Un unico referente</h3>
+<p>Ti seguo personalmente prima, durante e dopo l’attivazione dei servizi.</p>
+
+<div class="step-extra">
+Non sarai seguito da call center o operatori sempre diversi: avrai un referente diretto che ti accompagnerà in ogni fase, dal controllo gratuito iniziale fino all’attivazione dei servizi e all’assistenza successiva.<br><br>
+
+L’obiettivo è offrirti un supporto chiaro, veloce e personalizzato, aiutandoti a gestire luce, gas, internet e mobile in modo semplice e senza stress.
+</div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>Carica la tua bolletta in modo semplice</h2>
+      <p>Clicca qui sotto per inviare le tue fatture in modo sicuro e ricevere una valutazione gratuita.</p>
+    </div>
+    <div style="text-align:center;">
+      <a href="https://form.jotform.com/261174255313047" target="_blank" class="btn btn-primary" style="font-size:18px; padding:18px 26px;">Carica la tua bolletta</a>
+      <div style="margin-top:12px; font-size:14px; color:#667085;">✔ Consulenza gratuita &nbsp;&nbsp; ✔ Nessun obbligo &nbsp;&nbsp; ✔ Risposta veloce</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="final">
+      <h2>Vuoi capire se puoi gestire meglio le tue utenze?</h2>
+      <p>Richiedi un controllo gratuito: nessun impegno, nessun costo nascosto, solo una proposta chiara.</p>
+      <a href="https://form.jotform.com/261174255313047" target="_blank" class="btn btn-secondary">Ricevi la tua valutazione gratuita</a>
+      <div style="margin-top:10px; font-size:13px; opacity:.9;">✔ Nessun vincolo &nbsp;&nbsp; ✔ Risposta chiara &nbsp;&nbsp; ✔ Senza stress</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact-direct-section" id="contatti">
+  <div class="container">
+    <div class="contact-direct-box">
+      <h2>Contattami direttamente</h2>
+      <p>
+        Hai una bolletta da controllare o vuoi capire se puoi gestire meglio luce, gas, internet o mobile?
+        Puoi chiamarmi, scrivermi una mail oppure contattarmi subito su WhatsApp.
+      </p>
+
+      <div class="contact-buttons">
+        <a class="contact-button phone" href="tel:+393240010336">📞 Chiama ora</a>
+        <a class="contact-button email" href="mailto:luca.lai@agenteoptimaitalia.com?subject=Richiesta%20consulenza%20utenze&body=Ciao%20Luca,%20vorrei%20ricevere%20una%20consulenza%20per%20le%20mie%20utenze.">✉️ Invia email</a>
+        <a class="contact-button whatsapp" href="https://wa.me/393240010336?text=Ciao%20Luca,%20vorrei%20ricevere%20una%20consulenza%20gratuita%20per%20le%20mie%20utenze." target="_blank">💬 Scrivi su WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Luca Lai - Agente Optima Italia<br>
+  📞 <a href="tel:+393240010336" style="color:#1aa7c8; font-weight:bold;">324 001 0336</a> |
+  ✉️ <a href="mailto:luca.lai@agenteoptimaitalia.com" style="color:#1aa7c8; font-weight:bold;">luca.lai@agenteoptimaitalia.com</a> |
+  💬 <a href="https://wa.me/393240010336?text=Ciao%20Luca,%20vorrei%20ricevere%20una%20consulenza%20gratuita%20per%20le%20mie%20utenze." target="_blank" style="color:#1aa7c8; font-weight:bold;">WhatsApp</a><br>
+  <a href="privacy_optima_professionale.html" style="color:#1aa7c8; font-weight:bold;">Informativa Privacy</a>
+</footer>
+
+
+
+</body></html>
